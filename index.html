@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6faf7">
+  <meta name="description" content="TOOLIFY - Ücretsiz ve pratik çevrimiçi araçlar.">
+  <title>TOOLIFY — İşini kolaylaştır</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#tools">Araçlara geç</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#"><span class="logo-mark">T</span> TOOL<span>IFY</span></a>
+    <nav class="nav-links">
+      <a href="#tools">Araçlar</a>
+      <a href="#features">Özellikler</a>
+      <a href="#about">Hakkımızda</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Temayı değiştir">☾</button>
+      <button class="nav-btn" id="favoritesNav">♡ Favoriler <b id="favoriteCount">0</b></button>
+      <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav container" id="mobileNav" hidden>
+    <a href="#tools">Araçlar</a>
+    <a href="#features">Özellikler</a>
+    <a href="#about">Hakkımızda</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-glow glow-one"></div>
+  <div class="hero-glow glow-two"></div>
+  <div class="container hero-inner">
+    <div class="eyebrow"><i class="status-dot"></i> ÜCRETSİZ ÇEVRİMİÇİ ARAÇLAR</div>
+    <h1>İşlerini kolaylaştır.<br><span class="gradient-text">Zamanını geri kazan.</span></h1>
+    <p class="hero-copy">Günlük işlerini daha hızlı tamamlaman için ihtiyacın olan pratik araçlar tek bir yerde.</p>
+    <form class="search-wrap" id="searchForm">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="Bir araç ara... (Ctrl + K)">
+      <button type="submit">Ara</button>
+    </form>
+    <div class="hero-tags">
+      <span>✓ Tamamen ücretsiz</span>
+      <span>⚡ Hızlı kullanım</span>
+      <span>🔒 Gizlilik odaklı</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section container">
+  <div class="stats-grid">
+    <div class="stat"><strong id="toolStat">24+</strong><span>Pratik araç</span></div>
+    <div class="stat"><strong>₺0</strong><span>Ücretsiz kullanım</span></div>
+    <div class="stat"><strong>7/24</strong><span>Her zaman erişilebilir</span></div>
+  </div>
+</section>
+
+<section class="container quick-section">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">SANA ÖZEL</span>
+      <h2>Hızlı erişim</h2>
+      <p>Son kullandığın araçlara kolayca ulaş.</p>
+    </div>
+  </div>
+  <div class="quick-grid" id="recentGrid"></div>
+</section>
+
+<section class="tools-section container" id="tools">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">TOOLIFY ARAÇ KÜTÜPHANESİ</span>
+      <h2>İhtiyacın olan araç burada.</h2>
+      <p>Bir araç seç, işlemini saniyeler içinde tamamla.</p>
+    </div>
+    <span class="tool-count" id="toolCount">24 araç</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="category-bar" id="categoryBar">
+      <button class="category-btn active" data-category="all">Tümü</button>
+      <button class="category-btn" data-category="text">Metin</button>
+      <button class="category-btn" data-category="math">Hesaplama</button>
+      <button class="category-btn" data-category="date">Tarih</button>
+      <button class="category-btn" data-category="developer">Geliştirici</button>
+      <button class="category-btn" data-category="utility">Diğer</button>
+      <button class="category-btn" data-category="favorites">♡ Favoriler</button>
+    </div>
+    <label class="sort-wrap">Sırala
+      <select id="sortSelect">
+        <option value="default">Varsayılan</option>
+        <option value="az">A-Z</option>
+        <option value="recent">Son kullanılan</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="tools-grid" id="toolsGrid"></div>
+
+  <div class="empty-state" id="emptyState" hidden>
+    <div class="empty-icon">⌕</div>
+    <h3>Sonuç bulunamadı</h3>
+    <p>Arama kelimeni veya kategoriyi değiştirmeyi dene.</p>
+    <button class="text-btn" id="clearSearch">Filtreleri temizle</button>
+  </div>
+</section>
+
+<section class="container feature-section" id="features">
+  <div class="feature-box">
+    <div class="feature-content">
+      <span class="section-kicker light">DAHA AKILLI BİR DENEYİM</span>
+      <h2>İş akışını hızlandır.</h2>
+      <p>Favorilerini kaydet, geçmiş araçlarına dön, karanlık temayı aç ve aradığın araca klavyenden ulaş.</p>
+      <div class="feature-points">
+        <span>✓ Favori araçlar</span>
+        <span>✓ Son kullanılanlar</span>
+        <span>✓ Akıllı arama</span>
+        <span>✓ Koyu tema</span>
+      </div>
+    </div>
+    <div class="feature-art">
+      <div class="art-orbit"></div>
+      <div class="art-orbit orbit-b"></div>
+      <div class="art-center">T</div>
+      <div class="art-tile tile-a">✦</div>
+      <div class="art-tile tile-b">⌘</div>
+      <div class="art-tile tile-c">✓</div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section container" id="about">
+  <div class="section-heading centered">
+    <div>
+      <span class="section-kicker">NEDEN TOOLIFY?</span>
+      <h2>Basit. Hızlı. Kullanışlı.</h2>
+      <p>Gereksiz adımlar olmadan, ihtiyacın olan işi yap.</p>
+    </div>
+  </div>
+  <div class="benefit-grid">
+    <article class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <h3>Hızlı kullanım</h3>
+      <p>Araçlarını kolayca bul ve işlemlerini birkaç adımda tamamla.</p>
+    </article>
+    <article class="benefit-card">
+      <div class="benefit-icon">🔒</div>
+      <h3>Gizlilik odaklı</h3>
+      <p>Bu sürümde araç işlemleri tarayıcında gerçekleştirilir.</p>
+    </article>
+    <article class="benefit-card">
+      <div class="benefit-icon">📱</div>
+      <h3>Her ekrana uyumlu</h3>
+      <p>Bilgisayar, tablet ve telefonlarda rahatça kullan.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" href="#"><span class="logo-mark">T</span> TOOL<span>IFY</span></a>
+    <p>Günlük işlerin için pratik araçlar.</p>
+    <div class="footer-links">
+      <a href="#tools">Araçlar</a>
+      <a href="#features">Özellikler</a>
+      <a href="#about">Hakkımızda</a>
+    </div>
+  </div>
+  <div class="container footer-note">© <span id="year"></span> TOOLIFY. Tüm hakları saklıdır.</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-header">
+      <div class="modal-title-wrap">
+        <div class="modal-icon" id="modalIcon">✦</div>
+        <div>
+          <h2 id="modalTitle">Araç</h2>
+          <p id="modalDescription"></p>
+        </div>
+      </div>
+      <button class="close-modal" id="closeModal" aria-label="Kapat">×</button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
